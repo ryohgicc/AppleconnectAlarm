@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "OtterLife App Store Connect 提醒",
+  "version": "1.0.0",
+  "description": "访问 App Store Connect 的 /apps 页面时弹出版本发布提醒。",
+  "icons": {
+    "16": "otter_icon.png",
+    "32": "otter_icon.png",
+    "48": "otter_icon.png",
+    "128": "otter_icon.png"
+  },
+  "permissions": ["storage"],
+  "web_accessible_resources": [
+    {
+      "resources": ["otter_icon.png", "birth_icon.png", "snapcare_icon.png"],
+      "matches": ["https://appstoreconnect.apple.com/*"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://appstoreconnect.apple.com/apps*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
